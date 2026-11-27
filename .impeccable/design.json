@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T19:18:00+07:00",
+  "title": "Design System: Doomsday Countdown",
+  "extensions": {
+    "colorMeta": {
+      "doom-emerald": {
+        "role": "primary",
+        "displayName": "Doom Emerald",
+        "canonical": "#3fa66b",
+        "tonalRamp": ["#0b2215", "#123823", "#1a4f31", "#256d45", "#318a58", "#3fa66b", "#6cc28f", "#b6e3c8"]
+      },
+      "doom-moss": {
+        "role": "secondary",
+        "displayName": "Doom Moss",
+        "canonical": "#1f3b2c",
+        "tonalRamp": ["#08110c", "#102017", "#182e22", "#1f3b2c", "#2d523e", "#3d6b52", "#659179", "#b0cbbd"]
+      },
+      "doom-bronze": {
+        "role": "tertiary",
+        "displayName": "Doom Bronze",
+        "canonical": "#b08d57",
+        "tonalRamp": ["#261d11", "#3e301c", "#584528", "#765c37", "#947547", "#b08d57", "#c9ab7e", "#e6d6bd"]
+      },
+      "obsidian-bg": {
+        "role": "neutral",
+        "displayName": "Obsidian Ground",
+        "canonical": "#0b0d0c",
+        "tonalRamp": ["#050606", "#0b0d0c", "#151816", "#232825", "#383e3b", "#5c6460", "#959c98", "#d7dad8"]
+      },
+      "metal-highlight": {
+        "role": "neutral",
+        "displayName": "Brushed Metal Highlight",
+        "canonical": "#cfd3d0",
+        "tonalRamp": ["#191b1a", "#2c302e", "#454b48", "#646b67", "#878e8a", "#aab0ad", "#cfd3d0", "#eef0ee"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display (Doomsday)", "purpose": "Hero film title lockup." },
+      "headline": { "displayName": "Super-title (Avengers)", "purpose": "Tracked franchise header above Doomsday." },
+      "numeric": { "displayName": "Numeric Readout", "purpose": "Tabular Orbitron numerals inside plates and final overlay." },
+      "body": { "displayName": "Metadata Line", "purpose": "Release date and overlay subtitle copy." },
+      "label": { "displayName": "Unit Caption", "purpose": "Plate labels and threat bar heading." }
+    },
+    "shadows": [
+      {
+        "name": "plate-bevel-drop",
+        "value": "inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -2px 0 rgba(0, 0, 0, 0.6), 0 20px 40px rgba(0, 0, 0, 0.6)",
+        "purpose": "Machined cast-iron plate depth at rest."
+      },
+      {
+        "name": "plate-tick-glow",
+        "value": "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px #3fa66b, 0 0 34px rgba(63, 166, 107, 0.55)",
+        "purpose": "700ms emerald perimeter highlight when a digit changes."
+      },
+      {
+        "name": "threat-bar-glow",
+        "value": "0 0 12px rgba(63, 166, 107, 0.55)",
+        "purpose": "Subtle emerald aura along the threat progress fill."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-tick",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "550ms 3D flip-tick entrance on digit update and 2.2s mask rise."
+      },
+      {
+        "name": "smoke-drift",
+        "value": "18s ease-in-out infinite alternate",
+        "purpose": "Slow ambient emerald mist drift gated on prefers-reduced-motion: no-preference."
+      }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "560px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Countdown Plate",
+      "kind": "card",
+      "refersTo": "countdown-plate",
+      "description": "Cast-iron riveted timer unit displaying two-digit Orbitron numerals and Vietnamese unit label.",
+      "html": "<div class=\"ds-plate\"><span class=\"ds-plate-num\">20</span><span class=\"ds-plate-lbl\">NGÀY</span></div>",
+      "css": ".ds-plate { position: relative; padding: 26px 8px 18px; border-radius: 6px; background: linear-gradient(180deg, #2b2f2d, #161917 60%, #0f1110); border: 1px solid #3a3f3c; box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), inset 0 -2px 0 rgba(0,0,0,0.6), 0 20px 40px rgba(0,0,0,0.6); text-align: center; transition: border-color 0.6s, box-shadow 0.6s; } .ds-plate:hover { border-color: #3fa66b; box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px #3fa66b, 0 0 34px rgba(63,166,107,0.55); } .ds-plate::after { content: ''; position: absolute; left: 10%; right: 10%; top: 50%; height: 1px; background: rgba(0,0,0,0.55); } .ds-plate-num { display: block; font-family: Orbitron, sans-serif; font-weight: 800; font-size: 56px; line-height: 1; font-variant-numeric: tabular-nums; color: #cfd3d0; text-shadow: 0 0 18px rgba(63,166,107,0.25); } .ds-plate-lbl { display: block; margin-top: 12px; font-family: Inter, sans-serif; font-size: 12px; letter-spacing: 0.35em; color: #8f9690; }"
+    },
+    {
+      "name": "Doom Threat Meter",
+      "kind": "custom",
+      "refersTo": "threat-bar",
+      "description": "Progress indicator tracking elapsed timeline from SDCC announcement to theatrical premiere.",
+      "html": "<div class=\"ds-threat\"><div class=\"ds-threat-head\"><span>Mức đe dọa của Doom</span><span class=\"ds-threat-pct\">97.7%</span></div><div class=\"ds-threat-bar\"><i class=\"ds-threat-fill\" style=\"width:97.7%\"></i></div></div>",
+      "css": ".ds-threat { width: 100%; max-width: 520px; } .ds-threat-head { display: flex; justify-content: space-between; font-family: Inter, sans-serif; font-size: 12px; letter-spacing: 0.25em; color: #8f9690; text-transform: uppercase; } .ds-threat-pct { color: #3fa66b; font-family: Orbitron, sans-serif; font-variant-numeric: tabular-nums; } .ds-threat-bar { height: 8px; margin-top: 10px; background: #121513; border: 1px solid #2b302d; border-radius: 4px; overflow: hidden; } .ds-threat-fill { display: block; height: 100%; background: linear-gradient(90deg, #1f3b2c, #3fa66b); box-shadow: 0 0 12px rgba(63,166,107,0.55); }"
+    },
+    {
+      "name": "Doomsday Hero Title",
+      "kind": "custom",
+      "description": "Two-tier Bebas Neue film title with brushed-steel gradient text and emerald drop shadow.",
+      "html": "<h1 class=\"ds-hero-title\"><span class=\"ds-hero-a\">Avengers</span><span class=\"ds-hero-d\">Doomsday</span></h1>",
+      "css": ".ds-hero-title { margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; line-height: 0.85; text-align: center; } .ds-hero-a { display: block; font-size: 32px; letter-spacing: 0.45em; color: #8a8f8c; } .ds-hero-d { display: block; font-size: 96px; letter-spacing: 0.04em; background: linear-gradient(180deg, #f1f3f2 0%, #9aa09d 45%, #3c423f 55%, #b7bcb9 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 30px rgba(63,166,107,0.25)); }"
+    },
+    {
+      "name": "Doctor Doom Arrival Emblem",
+      "kind": "custom",
+      "description": "Inline SVG hooded steel mask shown upon timer arrival at zero.",
+      "html": "<div class=\"ds-arrived\"><svg class=\"ds-mask\" viewBox=\"0 0 200 240\" aria-hidden=\"true\"><defs><linearGradient id=\"ds-steel\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e0e4e1\"/><stop offset=\".45\" stop-color=\"#7d8380\"/><stop offset=\"1\" stop-color=\"#262a28\"/></linearGradient><radialGradient id=\"ds-hood\" cx=\".5\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#2c5a3f\"/><stop offset=\"1\" stop-color=\"#0b150f\"/></radialGradient></defs><path d=\"M100 4C42 4 8 62 10 132c2 62 40 104 90 106 50-2 88-44 90-106C192 62 158 4 100 4Z\" fill=\"url(#ds-hood)\"/><path d=\"M100 38C66 38 50 66 50 106c0 52 20 94 50 100 30-6 50-48 50-100 0-40-16-68-50-68Z\" fill=\"url(#ds-steel)\"/><path d=\"M64 100h28l-4 8H68zM108 100h28l-4 8h-20z\" fill=\"#8dffbb\"/></svg></div>",
+      "css": ".ds-arrived { display: flex; justify-content: center; padding: 12px; background: radial-gradient(circle at 50% 50%, #0c1a11, #000 70%); border-radius: 6px; } .ds-mask { width: 96px; height: auto; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Cast-Iron Doomsday Monolith",
+    "overview": "Doomsday Countdown is a single-viewport theatrical experience built around machined dark steel, cast-iron riveted plates, and cold Latverian emerald luminescence. Every visual element reinforces anticipation toward the theatrical premiere (18 · 12 · 2026) without distracting navigation bars, chrome, or generic SaaS cards.\n\nDepth comes from layered metallic gradients, recessed seam lines, corner rivets, and reactive emerald glow triggered exclusively when a countdown unit changes or when the timer crosses into its final 10-second takeover.",
+    "keyCharacteristics": [
+      "Brushed obsidian-metal canvas with upward emerald mist and subtle bronze overhead falloff",
+      "Stacked metallic Bebas Neue title treatment anchored above four riveted cast-iron countdown plates",
+      "Tabular Orbitron numerals with a 3D flip-tick pulse restricted to value transitions",
+      "Intentional reduced-motion gating (prefers-reduced-motion: no-preference) that preserves static state clarity"
+    ],
+    "rules": [
+      {
+        "name": "The Emerald Signal Rule",
+        "body": "Doom Emerald (#3fa66b) is reserved for temporal urgency, active plate ticks, and Doom iconography; resting surfaces remain dark neutral steel.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Lock Rule",
+        "body": "Every dynamic numeric readout (Orbitron plate digits, threat percentage, and final seconds) enforces font-variant-numeric: tabular-nums so numbers never jitter horizontally on tick.",
+        "section": "typography"
+      },
+      {
+        "name": "The Earned Glow Rule",
+        "body": "Intense emerald perimeter glow appears only on active digit transitions, threat progression, and final/arrived takeover moments.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do preserve exact Vietnamese copy (Ra rạp, NGÀY, GIỜ, PHÚT, GIÂY, Mức đe dọa của Doom, Avengers: Doomsday đã ra rạp).",
+      "Do gate continuous or transform animations (drift, tick, pulse, rise, glow) inside @media (prefers-reduced-motion: no-preference).",
+      "Do mark <main> inert when a full-screen takeover overlay is mounted."
+    ],
+    "donts": [
+      "Don't add navigation bars, extra control strips, or SaaS-style card chrome around the monolithic stage.",
+      "Don't omit font-variant-numeric: tabular-nums on dynamic countdown readouts.",
+      "Don't replace the intentional metallic brushed-steel typography or cast-iron plate depth with flat neutral cards."
+    ]
+  }
+}

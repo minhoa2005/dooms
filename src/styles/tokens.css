@@ -1,0 +1,17 @@
+:root {
+  color-scheme: dark;
+
+  --bg: #000000;
+  --surface: transparent;
+
+  --ink: #e2e6e3;
+  --title-silhouette: #060807;
+  --muted: #8b948e;
+
+  --doom: #3fa66b;
+  --doom-bright: #7ce8a8;
+  --bronze: #b8945a;
+
+  --font-display: 'Big Shoulders Display', sans-serif;
+  --font-ui: 'Chakra Petch', system-ui, -apple-system, sans-serif;
+}
